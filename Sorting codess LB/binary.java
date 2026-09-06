@@ -36,7 +36,7 @@ public class binary {
     public static void main(String[] args) {
 
         // Array
-        int[] nums = {2, 5,  11, 15};
+        int[] nums = {2,  11, 15};
 
         // Target
         int target = 9;
