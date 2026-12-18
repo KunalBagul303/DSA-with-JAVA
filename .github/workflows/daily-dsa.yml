@@ -1,0 +1,99 @@
+name: Daily Java DSA Practice
+
+on:
+  schedule:
+    # Every day around 09:17 AM IST (03:47 UTC).
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-java-dsa-practice
+  cancel-in-progress: false
+
+jobs:
+  daily-practice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Add today's DSA challenge
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          import re
+
+          today = datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat()
+          path = Path('DAILY_DSA_PRACTICE.md')
+          content = path.read_text(encoding='utf-8') if path.exists() else (
+              '# Daily Java DSA Practice\n\n'
+              'An automatically generated Java DSA challenge each day. '
+              'These are **practice prompts**, not claimed solved problems.\n\n'
+          )
+          challenges = [
+              ('Two Sum', 'Find two indices whose values add to a target.', 'int[] twoSum(int[] nums, int target)', 'Use a HashMap for previously seen values.'),
+              ('Reverse an Array', 'Reverse an integer array in place.', 'void reverse(int[] nums)', 'Swap elements with two pointers.'),
+              ('Palindrome String', 'Check whether a string reads the same backward and forward.', 'boolean isPalindrome(String s)', 'Compare both ends using two pointers.'),
+              ('Maximum Subarray', 'Find the maximum sum of any nonempty contiguous subarray.', 'int maxSubArray(int[] nums)', 'Try Kadane algorithm.'),
+              ('Binary Search', 'Find the index of a target in a sorted array, or -1.', 'int binarySearch(int[] nums, int target)', 'Halve the search interval each step.'),
+              ('Move Zeroes', 'Move all zeros to the end while preserving the order of other values.', 'void moveZeroes(int[] nums)', 'Keep a write pointer for nonzero items.'),
+              ('Anagram Check', 'Check if two lowercase strings have identical character frequencies.', 'boolean isAnagram(String a, String b)', 'Use a frequency array of length 26.'),
+              ('Longest Unique Substring', 'Find the longest substring with no repeated characters.', 'int lengthOfLongestSubstring(String s)', 'Use a sliding window.'),
+              ('Merge Sorted Arrays', 'Merge two sorted integer arrays into one sorted array.', 'int[] merge(int[] a, int[] b)', 'Walk through both arrays with pointers.'),
+              ('Valid Parentheses', 'Check whether brackets are correctly matched and nested.', 'boolean isValid(String s)', 'Use a stack.'),
+              ('Next Greater Element', 'For each value, find the next greater value to its right or -1.', 'int[] nextGreater(int[] nums)', 'Use a monotonic stack.'),
+              ('Count Set Bits', 'Count set bits in the binary representation of an integer.', 'int countBits(int n)', 'Clear the lowest set bit repeatedly.'),
+              ('Missing Number', 'Find the missing value in an array containing distinct values from 0 to n.', 'int missingNumber(int[] nums)', 'Use XOR or arithmetic sums.'),
+              ('Remove Duplicates', 'Keep unique values in place in a sorted array and return their count.', 'int removeDuplicates(int[] nums)', 'Use read and write pointers.'),
+              ('Reverse Linked List', 'Reverse a singly linked list.', 'ListNode reverseList(ListNode head)', 'Track previous, current, and next nodes.'),
+              ('Linked List Cycle', 'Check if a singly linked list contains a cycle.', 'boolean hasCycle(ListNode head)', 'Use slow and fast pointers.'),
+              ('Climbing Stairs', 'Count ways to climb n steps by taking 1 or 2 steps at a time.', 'int climbStairs(int n)', 'Use a Fibonacci-style recurrence.'),
+              ('Memoized Fibonacci', 'Calculate the nth Fibonacci number using memoization.', 'long fibonacci(int n)', 'Cache computed values.'),
+              ('Maximum Parenthesis Depth', 'Find maximum nesting depth in a balanced parentheses string.', 'int maxDepth(String s)', 'Keep a depth counter.'),
+              ('Selection Sort', 'Sort an integer array using selection sort.', 'void selectionSort(int[] nums)', 'Find the minimum in the unsorted suffix.'),
+              ('Merge Sort', 'Sort an integer array using merge sort.', 'void mergeSort(int[] nums)', 'Divide and merge.'),
+              ('First and Last Position', 'Return first and last positions of a target in a sorted array.', 'int[] searchRange(int[] nums, int target)', 'Run binary search twice.'),
+              ('Majority Element', 'Find the element occurring more than half the time.', 'int majorityElement(int[] nums)', 'Try Boyer-Moore voting.'),
+              ('Product Except Self', 'Return an array with the product of all other values for each index.', 'int[] productExceptSelf(int[] nums)', 'Combine prefix and suffix products.'),
+              ('Search Rotated Array', 'Find a target in a rotated sorted array.', 'int search(int[] nums, int target)', 'Identify the sorted half on each step.'),
+              ('Binary Tree Depth', 'Find maximum depth of a binary tree.', 'int maxDepth(TreeNode root)', 'Use recursive left and right depths.'),
+              ('Level Order Traversal', 'Return values of a binary tree level by level.', 'List<List<Integer>> levelOrder(TreeNode root)', 'Use breadth-first search with a queue.'),
+              ('Graph BFS', 'Return reachable vertices in breadth-first order.', 'List<Integer> bfs(List<List<Integer>> graph, int start)', 'Use a queue and visited set.'),
+              ('Number of Islands', 'Count groups of connected land cells in a 2D grid.', 'int numIslands(char[][] grid)', 'Use DFS or BFS to mark components.'),
+              ('Coin Change', 'Find the minimum number of coins needed for an amount, or -1.', 'int coinChange(int[] coins, int amount)', 'Use bottom-up dynamic programming.'),
+          ]
+          if re.search(r'^## ' + re.escape(today) + r'\b', content, re.MULTILINE):
+              print('Challenge already added for today. No change.')
+          else:
+              count = len(re.findall(r'^## \d{4}-\d{2}-\d{2}\b', content, re.MULTILINE))
+              title, problem, method, hint = challenges[count % len(challenges)]
+              entry = (
+                  f'## {today} - {title}\n\n'
+                  f'**Problem:** {problem}\n\n'
+                  f'**Suggested Java method:** {method}\n\n'
+                  f'**Hint:** {hint}\n\n'
+                  '**Practice:** Implement the solution, test it, and explain its time and space complexity.\n\n'
+                  '---\n\n'
+              )
+              path.write_text(content + entry, encoding='utf-8')
+              print(f'Added DSA challenge for {today}: {title}')
+          PY
+
+      - name: Commit and push only when changed
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add DAILY_DSA_PRACTICE.md
+          if git diff --cached --quiet; then
+            echo 'No new entry to commit.'
+          else
+            git commit -m "docs: add daily Java DSA practice challenge"
+            git push
+          fi
