@@ -14,3 +14,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-19 - Reverse an Array
+
+**Problem:** Reverse an integer array in place.
+
+**Suggested Java method:** void reverse(int[] nums)
+
+**Hint:** Swap elements with two pointers.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
