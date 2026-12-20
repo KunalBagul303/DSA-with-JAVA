@@ -26,3 +26,17 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-20 - Palindrome String
+
+**Problem:** Check whether a string reads the same backward and forward.
+
+**Suggested Java method:** boolean isPalindrome(String s)
+
+**Hint:** Compare both ends using two pointers.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+**Solution:** [PalindromeString.java](Daily%20Java%20DSA%20Solutions/2026-12-20_PalindromeString.java)
+
+---
+

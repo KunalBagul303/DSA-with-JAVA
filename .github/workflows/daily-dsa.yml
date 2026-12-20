@@ -4,6 +4,8 @@ on:
   schedule:
     # Every day around 09:17 AM IST (03:47 UTC).
     - cron: '47 3 * * *'
+    # Backup at 09:47 AM IST (04:17 UTC) if GitHub delayed/skipped earlier schedule.
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
