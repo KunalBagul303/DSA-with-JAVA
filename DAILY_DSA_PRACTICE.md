@@ -40,3 +40,23 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-21 - Maximum Subarray
+
+**Problem:** Find the maximum sum of any nonempty contiguous subarray.
+
+**Suggested Java method:** int maxSubArray(int[] nums)
+
+**Hint:** At each position, choose between starting a new subarray and extending the previous one.
+
+**Practice:** Implement Kadane's algorithm in O(n) time and O(1) extra space. Assume the array is nonempty and all sums fit in an int.
+
+**Test cases:**
+
+| Input | Expected sum | Best subarray |
+| --- | ---: | --- |
+| `[-2, 1, -3, 4, -1, 2, 1, -5, 4]` | 6 | `[4, -1, 2, 1]` |
+| `[-8, -3, -6]` | -3 | `[-3]` |
+| `[5]` | 5 | `[5]` |
+
+---
+
