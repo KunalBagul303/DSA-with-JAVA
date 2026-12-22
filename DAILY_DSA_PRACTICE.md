@@ -60,3 +60,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-22 - Binary Search
+
+**Problem:** Find the index of a target in a sorted array, or -1.
+
+**Suggested Java method:** int binarySearch(int[] nums, int target)
+
+**Hint:** Halve the search interval each step.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
