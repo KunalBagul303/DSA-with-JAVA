@@ -72,3 +72,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-23 - Move Zeroes
+
+**Problem:** Move all zeros to the end while preserving the order of other values.
+
+**Suggested Java method:** void moveZeroes(int[] nums)
+
+**Hint:** Keep a write pointer for nonzero items.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
