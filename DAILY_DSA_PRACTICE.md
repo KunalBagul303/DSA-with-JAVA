@@ -84,3 +84,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-24 - Anagram Check
+
+**Problem:** Check if two lowercase strings have identical character frequencies.
+
+**Suggested Java method:** boolean isAnagram(String a, String b)
+
+**Hint:** Use a frequency array of length 26.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
