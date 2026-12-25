@@ -96,3 +96,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-25 - Longest Unique Substring
+
+**Problem:** Find the longest substring with no repeated characters.
+
+**Suggested Java method:** int lengthOfLongestSubstring(String s)
+
+**Hint:** Use a sliding window.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
