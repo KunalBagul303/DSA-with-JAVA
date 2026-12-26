@@ -108,3 +108,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-26 - Merge Sorted Arrays
+
+**Problem:** Merge two sorted integer arrays into one sorted array.
+
+**Suggested Java method:** int[] merge(int[] a, int[] b)
+
+**Hint:** Walk through both arrays with pointers.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
