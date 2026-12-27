@@ -120,3 +120,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-27 - Valid Parentheses
+
+**Problem:** Check whether brackets are correctly matched and nested.
+
+**Suggested Java method:** boolean isValid(String s)
+
+**Hint:** Use a stack.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
