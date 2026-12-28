@@ -132,3 +132,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-28 - Next Greater Element
+
+**Problem:** For each value, find the next greater value to its right or -1.
+
+**Suggested Java method:** int[] nextGreater(int[] nums)
+
+**Hint:** Use a monotonic stack.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
