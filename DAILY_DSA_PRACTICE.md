@@ -144,3 +144,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-29 - Count Set Bits
+
+**Problem:** Count set bits in the binary representation of an integer.
+
+**Suggested Java method:** int countBits(int n)
+
+**Hint:** Clear the lowest set bit repeatedly.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
