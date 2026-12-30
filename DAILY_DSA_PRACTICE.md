@@ -156,3 +156,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-30 - Missing Number
+
+**Problem:** Find the missing value in an array containing distinct values from 0 to n.
+
+**Suggested Java method:** int missingNumber(int[] nums)
+
+**Hint:** Use XOR or arithmetic sums.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
