@@ -168,3 +168,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2026-12-31 - Remove Duplicates
+
+**Problem:** Keep unique values in place in a sorted array and return their count.
+
+**Suggested Java method:** int removeDuplicates(int[] nums)
+
+**Hint:** Use read and write pointers.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
