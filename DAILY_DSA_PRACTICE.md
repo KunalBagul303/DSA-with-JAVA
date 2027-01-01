@@ -180,3 +180,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2027-01-01 - Reverse Linked List
+
+**Problem:** Reverse a singly linked list.
+
+**Suggested Java method:** ListNode reverseList(ListNode head)
+
+**Hint:** Track previous, current, and next nodes.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
