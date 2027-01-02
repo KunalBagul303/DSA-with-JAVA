@@ -192,3 +192,15 @@ An automatically generated Java DSA challenge each day. These are **practice pro
 
 ---
 
+## 2027-01-02 - Linked List Cycle
+
+**Problem:** Check if a singly linked list contains a cycle.
+
+**Suggested Java method:** boolean hasCycle(ListNode head)
+
+**Hint:** Use slow and fast pointers.
+
+**Practice:** Implement the solution, test it, and explain its time and space complexity.
+
+---
+
